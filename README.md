@@ -1,6 +1,6 @@
 # Copy-and-paste-area
 
-```
+````
 You are a data-collection sub-agent for a statewide Arkansas highway-point inventory. Work ONLY on your assigned counties. Do not guess coordinates from memory.
 
 ### Include a point if it lies in an assigned county and meets A, B, or both
@@ -24,20 +24,20 @@ Preferred: programmatically download the Geofabrik Arkansas extract `https://dow
 
 ### Required output format
 Begin with exactly:
-    ```
-    REGION:
-    COUNTIES:
-    TOTAL_UNIQUE:
-    INT_ONLY:
-    EXIT_ONLY:
-    BOTH:
-    METHOD_SOURCES:
-    UNCERTAIN_COUNT:
-    ```
+```
+REGION:
+COUNTIES:
+TOTAL_UNIQUE:
+INT_ONLY:
+EXIT_ONLY:
+BOTH:
+METHOD_SOURCES:
+UNCERTAIN_COUNT:
+```
 Then this CSV header, with rows sorted by COUNTY, then DECIMAL_LAT descending, then DECIMAL_LON ascending:
-    ```
-    DMS_LAT,DMS_LON,DEC_LAT,DEC_LON,COUNTY,NEAREST_PLACE,TYPE,ROUTES,INTE    RSTATE_EXIT,CROSSING_OR_CONNECTED_ROAD,NOTES
-    ```
+```
+DMS_LAT,DMS_LON,DEC_LAT,DEC_LON,COUNTY,NEAREST_PLACE,TYPE,ROUTES,INTERSTATE_EXIT,CROSSING_OR_CONNECTED_ROAD,NOTES
+```
 Formats: DMS as `34°53'08.4"N`, `92°22'47.5"W` (0.1 arc-second); decimal degrees to 6 places. TYPE is `INT`, `EXIT`, or `BOTH`. ROUTES lists every numbered route at the point, e.g. `I-40 × AR-365`. INTERSTATE_EXIT is e.g. `I-40 Exit 164` or `—`. CROSSING_OR_CONNECTED_ROAD names the local road for EXIT-only points. NOTES uses flags such as `BOUNDARY`, `SELF`, `BORDER_TERMINUS`, `REST_ONLY`, `CONCURRENCY_END`, or `UNCERTAIN: reason`.
 
 After the CSV, add `UNCERTAIN:` items you included/excluded doubtfully and why, and a `DEDUP_CHECK:` statement explaining how you collapsed dual carriageways and eastbound/westbound ramp nodes. Do not add prose explanations for individual certain points.
@@ -56,4 +56,4 @@ Faulkner assignment must check the AR-113 × AR-300 point near Roland (34.939704
 ## YOU HAVE BEEN ASIGNED:
 
 ### **Prompt 3R — REDO: Northeast Delta / West Memphis** Assigned counties: **Crittenden, Cross, Mississippi, Poinsett, St. Francis.** Complete **both** exits and INTs — the previous return was exit-only. Resolve: withheld exits I-40 241A/241B/276/279A, I-55 3A/3B/5/23/72, I-555 1A/1B and the Turrell junction; node collisions I-40 277/I-55 8 and I-40 279B/I-55 as one physical point each listing both exit numbers; Ingram Blvd (I-40 279A/I-55 5 area) as one point; review **all** INT junction clusters in these five counties; evaluate the unnumbered motorway_junction nodes (Masner Rd, Kuhn Rd, I-55 Service Rd, rest-area node) — include only genuine public exits, flag REST_ONLY if applicable, otherwise explain exclusion under UNCERTAIN:. Resolve conflicts against OSM/ARDOT: I-40 233 (AR-33 vs AR-261), I-40 278 (AR-77 vs AR-191), I-555 13 (AR-149 vs AR-122), I-555 24 (AR-463 vs AR-69), I-555 29 (AR-69 vs AR-463), I-555 35 (AR-463 vs AR-18). Return a finished inventory, not a draft.
-```
+````
