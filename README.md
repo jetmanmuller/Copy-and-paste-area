@@ -24,19 +24,19 @@ Preferred: programmatically download the Geofabrik Arkansas extract `https://dow
 
 ### Required output format
 Begin with exactly:
-```
-REGION:
-COUNTIES:
-TOTAL_UNIQUE:
-INT_ONLY:
-EXIT_ONLY:
-BOTH:
-METHOD_SOURCES:
-UNCERTAIN_COUNT:
+    ```
+    REGION:
+    COUNTIES:
+    TOTAL_UNIQUE:
+    INT_ONLY:
+    EXIT_ONLY:
+    BOTH:
+    METHOD_SOURCES:
+    UNCERTAIN_COUNT:
 ```
 Then this CSV header, with rows sorted by COUNTY, then DECIMAL_LAT descending, then DECIMAL_LON ascending:
 ```
-DMS_LAT,DMS_LON,DEC_LAT,DEC_LON,COUNTY,NEAREST_PLACE,TYPE,ROUTES,INTERSTATE_EXIT,CROSSING_OR_CONNECTED_ROAD,NOTES
+    DMS_LAT,DMS_LON,DEC_LAT,DEC_LON,COUNTY,NEAREST_PLACE,TYPE,ROUTES,INTE    RSTATE_EXIT,CROSSING_OR_CONNECTED_ROAD,NOTES
 ```
 Formats: DMS as `34°53'08.4"N`, `92°22'47.5"W` (0.1 arc-second); decimal degrees to 6 places. TYPE is `INT`, `EXIT`, or `BOTH`. ROUTES lists every numbered route at the point, e.g. `I-40 × AR-365`. INTERSTATE_EXIT is e.g. `I-40 Exit 164` or `—`. CROSSING_OR_CONNECTED_ROAD names the local road for EXIT-only points. NOTES uses flags such as `BOUNDARY`, `SELF`, `BORDER_TERMINUS`, `REST_ONLY`, `CONCURRENCY_END`, or `UNCERTAIN: reason`.
 
